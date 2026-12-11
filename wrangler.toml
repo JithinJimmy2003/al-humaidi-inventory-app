@@ -1,0 +1,52 @@
+name = "al-humaidi-inventory"
+main = "worker/src/index.ts"
+compatibility_date = "2025-11-01"
+
+# The React build is served as static files (free and unlimited).
+# Only /api/* and /img/* run the Worker.
+[assets]
+directory = "./web/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/img/*"]
+
+# Copy the Google Sheet into D1 every 15 minutes.
+# Anyone can also press "Sync now" in the app menu.
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+SHEET_ID = "1DZoVV1A4zu9nqoWaCZYjqA5GBzEPE-ednmsd3SPUaZY"
+# One entry per warehouse. Each points at a tab of the same Google Sheet, by
+# tab name ("sheet") or by the gid number in the tab's link ("gid").
+# Columns in every tab: A part code, B location, C stock, D description.
+WAREHOUSES = """[
+  { "id": "main", "label": "Main store",           "short": "Main", "sheet": "Sheet1" },
+  { "id": "211",  "label": "New warehouse 211",    "short": "211",  "gid": "499875085" },
+  { "id": "212",  "label": "Abuman warehouse 212", "short": "212",  "gid": "2121238331" }
+]"""
+LOW_STOCK_AT = "5"
+# Optional: a public R2 custom domain such as https://photos.example.com.
+# When set, photos load straight from R2 and don't use Worker requests.
+PUBLIC_IMAGE_BASE = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "inventory"
+database_id = "ba1202a8-451f-4bb0-8cc2-f2448c1bec41"
+migrations_dir = "worker/migrations"
+
+# Photos are stored in Workers KV: free, no card needed (1 GB, about 6,000 photos).
+[[kv_namespaces]]
+binding = "PHOTOS_KV"
+id = "c7912d8425874e80ab590d6a88192ebd"
+
+# Later, to move photos to R2 (needs R2 turned on), add this; R2 is then used
+# for new photos. Old photos stay in KV unless copied over.
+# [[r2_buckets]]
+# binding = "PHOTOS"
+# bucket_name = "inventory-photos"
+
+[observability]
+enabled = true
+
