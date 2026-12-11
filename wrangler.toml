@@ -33,13 +33,13 @@ PUBLIC_IMAGE_BASE = ""
 [[d1_databases]]
 binding = "DB"
 database_name = "inventory"
-database_id = "ba1202a8-451f-4bb0-8cc2-f2448c1bec41"
+database_id = "7d061a7f-b505-4a80-a3f5-26c736c8b097"
 migrations_dir = "worker/migrations"
 
 # Photos are stored in Workers KV: free, no card needed (1 GB, about 6,000 photos).
 [[kv_namespaces]]
 binding = "PHOTOS_KV"
-id = "c7912d8425874e80ab590d6a88192ebd"
+id = "9896d4701a1e40dda5b43f5f5710df78"
 
 # Later, to move photos to R2 (needs R2 turned on), add this; R2 is then used
 # for new photos. Old photos stay in KV unless copied over.
